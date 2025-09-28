@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import "./App.css";
 function Chatbot() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<{ role: string; content: string }[]>(
@@ -28,35 +28,36 @@ function Chatbot() {
       console.error(err);
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: "Gabim në server 😅" },
+        { role: "assistant", content: "Gabim në server " },
       ]);
     }
   };
 
   return (
-    <div style={{ maxWidth: 600, margin: "auto", padding: 20 }}>
-      <h1>Chatbot 🤖</h1>
-      <div
-        style={{
-          height: 400,
-          overflowY: "scroll",
-          border: "1px solid gray",
-          padding: 10,
-        }}
-      >
-        {messages.map((m, i) => (
-          <p key={i}>
-            <b>{m.role}:</b> {m.content}
-          </p>
-        ))}
+    <div className="chatbot-container">
+      <div className="chatbot-box">
+        <div className="chatbot-header">Chatbot Pos.al</div>
+
+        <div className="chatbot-messages">
+          {messages.map((m, i) => (
+            <div
+              key={i}
+              className={`message ${m.role === "user" ? "user" : "assistant"}`}
+            >
+              {m.content}
+            </div>
+          ))}
+        </div>
+
+        <div className="chatbot-input-area">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Shkruaj pyetjen..."
+          />
+          <button onClick={sendMessage}>Dërgo</button>
+        </div>
       </div>
-      <input
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        placeholder="Shkruaj pyetjen..."
-        style={{ width: "80%" }}
-      />
-      <button onClick={sendMessage}>Dërgo</button>
     </div>
   );
 }
