@@ -1,8 +1,8 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
 import OpenAI from "openai";
+import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY!,
+  apiKey: process.env.OPENAI_API_KEY,
 });
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -18,11 +18,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       messages: [{ role: "user", content: message }],
     });
 
-    res.status(200).json({
-      reply: completion.choices[0].message?.content || "",
-    });
-  } catch (err: any) {
-    console.error("OpenAI error:", err);
+    res.status(200).json({ reply: completion.choices[0].message?.content });
+  } catch (err) {
+    console.error("❌ Error contacting OpenAI:", err);
     res.status(500).json({ error: "Error contacting OpenAI API" });
   }
 }
